@@ -1,37 +1,77 @@
 {% extends "base.html" %}
+{% set current_step = 4 %}
 
 {% block content %}
+<div class="card">
+  <div class="card-header">
+    <h2><i class="fa-solid fa-folder-open"></i> Step 4: Upload Documents</h2>
+    <p>Upload clear scanned copies or photos. Accepted formats: PDF, JPG, PNG. Max size: 2MB per file.</p>
+  </div>
+  <div class="card-body">
 
-<h2>Step 4: Upload Documents</h2>
+    <div style="background:#f0faf5;border:1px solid #a8dfc0;border-radius:10px;
+         padding:14px 18px;margin-bottom:28px;display:flex;align-items:flex-start;gap:12px;
+         font-size:0.85rem;color:#276749;">
+      <i class="fa-solid fa-circle-info" style="margin-top:1px;flex-shrink:0;"></i>
+      <span>Ensure all documents are <strong>clear and legible</strong>. Blurry or incomplete documents may lead to rejection of your application.</span>
+    </div>
 
-<form method="POST" enctype="multipart/form-data">
+    <form method="POST" enctype="multipart/form-data">
+      <div class="form-grid">
 
-    <label>Aadhaar Card</label><br>
-    <input type="file" name="aadhaar_doc" required><br><br>
+        {% set documents = [
+          ('aadhaar_doc',    'fa-id-card',          'Aadhaar Card',          'Front & back both sides'),
+          ('pan_doc',        'fa-credit-card',       'PAN Card',              'Clear photo/scan required'),
+          ('college_id_doc', 'fa-school',            'College ID Card',       'Current academic year'),
+          ('income_doc',     'fa-file-lines',        'Income Certificate',    'Issued by Tehsildar / SDO'),
+          ('marksheet_doc',  'fa-scroll',            'Marksheet',             'Last passed examination'),
+          ('passbook_doc',   'fa-building-columns',  'Bank Passbook',         'First page with account details'),
+          ('photo_doc',      'fa-image',             'Passport Photo',        'Recent, white background'),
+          ('domicile_doc',   'fa-map-pin',           'Domicile Certificate',  'Maharashtra domicile only')
+        ] %}
 
-    <label>PAN Card</label><br>
-    <input type="file" name="pan_doc" required><br><br>
+        {% for field, icon, label, hint in documents %}
+        <div class="form-group">
+          <label class="form-label">
+            <i class="fa-solid {{ icon }}" style="color:#C9A84C;"></i>
+            {{ label }} <span class="required">*</span>
+          </label>
+          <label class="file-upload-label" id="label_{{ field }}">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span id="name_{{ field }}" style="flex:1;font-size:0.85rem;color:#4a5568;">
+              Click to upload {{ label }}
+            </span>
+            <span>{{ hint }}</span>
+            <input type="file" name="{{ field }}" accept=".pdf,.jpg,.jpeg,.png"
+                   onchange="fileChosen('{{ field }}', this)" required>
+          </label>
+        </div>
+        {% endfor %}
 
-    <label>College ID</label><br>
-    <input type="file" name="college_id_doc" required><br><br>
+      </div>
 
-    <label>Income Certificate</label><br>
-    <input type="file" name="income_doc" required><br><br>
+      <div class="form-actions">
+        <a href="/apply/step3" class="btn-outline"><i class="fa-solid fa-arrow-left"></i> Previous</a>
+        <button type="submit" class="btn-primary">Continue <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </form>
+  </div>
+</div>
 
-    <label>Marksheet</label><br>
-    <input type="file" name="marksheet_doc" required><br><br>
-
-    <label>Bank Passbook</label><br>
-    <input type="file" name="passbook_doc" required><br><br>
-
-    <label>Passport Photo</label><br>
-    <input type="file" name="photo_doc" required><br><br>
-
-    <label>Domicile Certificate</label><br>
-    <input type="file" name="domicile_doc" required><br><br>
-
-    <button type="submit" class="btn">Next</button>
-
-</form>
-
+<script>
+function fileChosen(field, input) {
+  var nameEl  = document.getElementById('name_' + field);
+  var labelEl = document.getElementById('label_' + field);
+  if (input.files && input.files[0]) {
+    var file = input.files[0];
+    var size = file.size > 1048576
+      ? (file.size / 1048576).toFixed(1) + ' MB'
+      : (file.size / 1024).toFixed(0) + ' KB';
+    nameEl.textContent = file.name + ' (' + size + ')';
+    nameEl.style.color = '#276749';
+    labelEl.style.borderColor = '#a8dfc0';
+    labelEl.style.background  = '#f0faf5';
+  }
+}
+</script>
 {% endblock %}

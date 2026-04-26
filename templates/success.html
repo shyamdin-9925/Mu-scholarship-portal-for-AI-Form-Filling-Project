@@ -1,12 +1,102 @@
 {% extends "base.html" %}
 
 {% block content %}
+<div style="max-width:580px;margin:0 auto;text-align:center;">
 
-<h2>Application Submitted Successfully 🎉</h2>
-<p>Your Application Number:</p>
+  <!-- Confetti-style success card -->
+  <div class="card" style="overflow:hidden;">
+    <!-- Top banner -->
+    <div style="background:linear-gradient(135deg,#0D2137 0%,#1a3a5c 100%);
+         padding:48px 40px 36px;position:relative;overflow:hidden;">
+      <!-- Decorative circles -->
+      <div style="position:absolute;top:-50px;right:-50px;width:180px;height:180px;
+           border-radius:50%;border:30px solid rgba(201,168,76,0.1);"></div>
+      <div style="position:absolute;bottom:-60px;left:-40px;width:200px;height:200px;
+           border-radius:50%;border:25px solid rgba(201,168,76,0.07);"></div>
 
-<h1>{{ app_no }}</h1>
+      <!-- Success icon -->
+      <div style="position:relative;z-index:1;">
+        <div style="width:80px;height:80px;border-radius:50%;
+             background:linear-gradient(135deg,#C9A84C,#b8942e);
+             display:flex;align-items:center;justify-content:center;
+             margin:0 auto 20px;font-size:2rem;color:#0D2137;
+             box-shadow:0 0 0 10px rgba(201,168,76,0.15),0 0 0 20px rgba(201,168,76,0.07);">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h1 style="font-family:'Cormorant Garamond',serif;font-size:2rem;
+             font-weight:700;color:#fff;margin-bottom:10px;line-height:1.2;">
+          Application Submitted!
+        </h1>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.9rem;max-width:380px;margin:0 auto;">
+          Your scholarship application has been received and is now under review.
+        </p>
+      </div>
+    </div>
 
-<a href="/" class="btn">Go Home</a>
+    <!-- Application number -->
+    <div style="padding:32px 40px;">
+      <div style="font-size:0.75rem;font-weight:600;color:#718096;text-transform:uppercase;
+           letter-spacing:0.1em;margin-bottom:10px;">Your Application Number</div>
+      <div style="background:linear-gradient(135deg,#fdf6e3,#faf0d0);
+           border:2px solid rgba(201,168,76,0.4);border-radius:12px;
+           padding:18px 24px;display:inline-block;min-width:280px;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;
+             font-weight:700;color:#0D2137;letter-spacing:0.06em;">{{ app_no }}</div>
+      </div>
+      <p style="font-size:0.82rem;color:#718096;margin-top:12px;">
+        <i class="fa-solid fa-envelope" style="color:#C9A84C;"></i>
+        A confirmation has been sent to your registered email address.
+      </p>
+    </div>
 
+    <!-- Next steps -->
+    <div style="padding:0 40px 28px;">
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:20px 22px;
+           text-align:left;margin-bottom:24px;">
+        <div style="font-size:0.78rem;font-weight:700;color:#0D2137;text-transform:uppercase;
+             letter-spacing:0.07em;margin-bottom:14px;display:flex;align-items:center;gap:7px;">
+          <i class="fa-solid fa-list-check" style="color:#C9A84C;"></i> What Happens Next
+        </div>
+        {% set next_steps = [
+          ('Document Verification', 'Your uploaded documents will be verified within 7 working days.'),
+          ('Committee Review',      'Applications are reviewed by the scholarship committee.'),
+          ('Decision Notification', 'You will receive an email about the outcome of your application.'),
+          ('Fund Disbursement',     'Approved scholarships are credited directly to your bank account.')
+        ] %}
+        {% for title, desc in next_steps %}
+        <div style="display:flex;gap:12px;padding:8px 0;
+             border-bottom: {% if not loop.last %}1px solid #e2e8f0{% else %}none{% endif %};">
+          <div style="width:22px;height:22px;border-radius:50%;
+               background:linear-gradient(135deg,#0D2137,#1a3a5c);
+               display:flex;align-items:center;justify-content:center;
+               flex-shrink:0;margin-top:1px;">
+            <span style="font-size:0.62rem;font-weight:700;color:#C9A84C;">{{ loop.index }}</span>
+          </div>
+          <div>
+            <div style="font-size:0.83rem;font-weight:600;color:#0D2137;margin-bottom:2px;">{{ title }}</div>
+            <div style="font-size:0.78rem;color:#718096;line-height:1.4;">{{ desc }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="/status" style="display:inline-flex;align-items:center;gap:8px;
+             padding:12px 24px;border-radius:9px;
+             background:linear-gradient(135deg,#0D2137,#1a3a5c);
+             color:#fff;font-weight:600;font-size:0.875rem;text-decoration:none;
+             box-shadow:0 4px 16px rgba(13,33,55,0.2);">
+          <i class="fa-solid fa-magnifying-glass"></i> Track Application
+        </a>
+        <a href="/" style="display:inline-flex;align-items:center;gap:8px;
+             padding:12px 24px;border-radius:9px;
+             background:transparent;border:1.5px solid #e2e8f0;
+             color:#4a5568;font-weight:500;font-size:0.875rem;text-decoration:none;">
+          <i class="fa-solid fa-house"></i> Go to Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
 {% endblock %}

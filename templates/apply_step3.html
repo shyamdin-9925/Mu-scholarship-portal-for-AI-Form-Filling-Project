@@ -1,34 +1,131 @@
 {% extends "base.html" %}
+{% set current_step = 3 %}
 
 {% block content %}
+<div class="card">
+  <div class="card-header">
+    <h2><i class="fa-solid fa-building-columns"></i> Step 3: Bank &amp; Financial Details</h2>
+    <p>Scholarship funds will be transferred directly to the bank account provided below.</p>
+  </div>
+  <div class="card-body">
 
-<h2>Step 3: Bank & Financial Details</h2>
+    <div style="background:#fef5f5;border:1px solid #f5c0c0;border-radius:10px;
+         padding:14px 18px;margin-bottom:28px;display:flex;align-items:flex-start;gap:12px;
+         font-size:0.85rem;color:#c0392b;">
+      <i class="fa-solid fa-triangle-exclamation" style="margin-top:1px;flex-shrink:0;"></i>
+      <span>Please ensure your bank account is <strong>linked with Aadhaar</strong> and the account is active.
+      Double-check your account number — incorrect details may cause payment failure.</span>
+    </div>
 
-<form method="POST">
+    <form method="POST">
+      <div class="form-grid">
 
-    <label>Annual Family Income (₹)</label><br>
-    <input type="number" name="annual_income" required><br><br>
+        <!-- Financial Section -->
+        <div class="full" style="border-top:1px solid #e2e8f0;padding-top:4px;margin-bottom:4px;">
+          <div style="font-size:0.75rem;font-weight:600;color:#718096;text-transform:uppercase;
+               letter-spacing:0.08em;display:flex;align-items:center;gap:8px;">
+            <i class="fa-solid fa-indian-rupee-sign" style="color:#C9A84C;"></i>
+            Family Income Details
+          </div>
+        </div>
 
-    <label>Number of Earning Members</label><br>
-    <input type="number" name="earning_members" required><br><br>
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-indian-rupee-sign" style="color:#C9A84C;"></i> Annual Family Income (₹) <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <i class="input-icon fa-solid fa-indian-rupee-sign"></i>
+            <input class="form-control" type="number" name="annual_income"
+                   placeholder="e.g. 350000" min="0" max="800000" required>
+          </div>
+          <div style="font-size:0.77rem;color:#718096;margin-top:4px;">
+            <i class="fa-solid fa-circle-info" style="color:#C9A84C;font-size:0.7rem;"></i>
+            Maximum limit: ₹8,00,000
+          </div>
+        </div>
 
-    <label>Bank Account Number</label><br>
-    <input type="text" name="bank_account" required><br><br>
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-users" style="color:#C9A84C;"></i> Number of Earning Members <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <i class="input-icon fa-solid fa-users"></i>
+            <input class="form-control" type="number" name="earning_members"
+                   placeholder="e.g. 2" min="1" max="10" required>
+          </div>
+        </div>
 
-    <label>Confirm Account Number</label><br>
-    <input type="text" name="bank_account_confirm" required><br><br>
+        <!-- Bank Section -->
+        <div class="full" style="border-top:1px solid #e2e8f0;padding-top:12px;margin-top:4px;margin-bottom:4px;">
+          <div style="font-size:0.75rem;font-weight:600;color:#718096;text-transform:uppercase;
+               letter-spacing:0.08em;display:flex;align-items:center;gap:8px;">
+            <i class="fa-solid fa-building-columns" style="color:#C9A84C;"></i>
+            Bank Account Details
+          </div>
+        </div>
 
-    <label>Bank Name</label><br>
-    <input type="text" name="bank_name" required><br><br>
+        <div class="form-group full">
+          <label class="form-label">Account Holder Name <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <i class="input-icon fa-solid fa-user"></i>
+            <input class="form-control" type="text" name="account_holder"
+                   placeholder="As per bank records" required>
+          </div>
+        </div>
 
-    <label>IFSC Code</label><br>
-    <input type="text" name="ifsc_code" required><br><br>
+        <div class="form-group">
+          <label class="form-label">Bank Account Number <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <i class="input-icon fa-solid fa-hashtag"></i>
+            <input class="form-control" type="text" name="bank_account" id="bank_account"
+                   placeholder="Enter account number" required>
+          </div>
+        </div>
 
-    <label>Account Holder Name</label><br>
-    <input type="text" name="account_holder" required><br><br>
+        <div class="form-group">
+          <label class="form-label">Confirm Account Number <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <i class="input-icon fa-solid fa-check-double"></i>
+            <input class="form-control" type="text" name="bank_account_confirm" id="bank_account_confirm"
+                   placeholder="Re-enter account number" required>
+          </div>
+        </div>
 
-    <button type="submit" class="btn">Next</button>
+        <div class="form-group">
+          <label class="form-label">Bank Name <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <i class="input-icon fa-solid fa-building-columns"></i>
+            <input class="form-control" type="text" name="bank_name"
+                   placeholder="e.g. State Bank of India" required>
+          </div>
+        </div>
 
-</form>
+        <div class="form-group">
+          <label class="form-label">IFSC Code <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <i class="input-icon fa-solid fa-barcode"></i>
+            <input class="form-control" type="text" name="ifsc_code"
+                   placeholder="e.g. SBIN0001234" maxlength="11"
+                   style="text-transform:uppercase;" required>
+          </div>
+        </div>
 
+      </div>
+
+      <div class="form-actions">
+        <a href="/apply/step2" class="btn-outline"><i class="fa-solid fa-arrow-left"></i> Previous</a>
+        <button type="submit" class="btn-primary">Continue <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+  var a = document.getElementById('bank_account').value;
+  var b = document.getElementById('bank_account_confirm').value;
+  if (a !== b) {
+    e.preventDefault();
+    document.getElementById('bank_account_confirm').style.borderColor = '#c0392b';
+    document.getElementById('bank_account_confirm').style.boxShadow = '0 0 0 3px rgba(192,57,43,0.1)';
+    alert('Account numbers do not match. Please check and try again.');
+  }
+});
+</script>
 {% endblock %}

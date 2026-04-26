@@ -1,34 +1,81 @@
 {% extends "base.html" %}
+{% set current_step = 2 %}
 
 {% block content %}
+<div class="card">
+  <div class="card-header">
+    <h2><i class="fa-solid fa-graduation-cap"></i> Step 2: Academic Details</h2>
+    <p>Provide your current college enrollment and academic performance details.</p>
+  </div>
+  <div class="card-body">
+    <form method="POST">
+      <div class="form-grid">
 
-<h2>Step 2: Academic Details</h2>
+        <div class="form-group full">
+          <label class="form-label"><i class="fa-solid fa-school" style="color:#C9A84C;"></i> College Name <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <i class="input-icon fa-solid fa-school"></i>
+            <input class="form-control" type="text" name="college_name"
+                   placeholder="Full name of your college" required>
+          </div>
+        </div>
 
-<form method="POST">
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-hashtag" style="color:#C9A84C;"></i> Enrollment Number <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <i class="input-icon fa-solid fa-hashtag"></i>
+            <input class="form-control" type="text" name="enrollment_no"
+                   placeholder="University enrollment number" required>
+          </div>
+        </div>
 
-    <label>College Name</label><br>
-    <input type="text" name="college_name" required><br><br>
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-book" style="color:#C9A84C;"></i> Course Name <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <i class="input-icon fa-solid fa-book"></i>
+            <input class="form-control" type="text" name="course_name"
+                   placeholder="e.g. B.Sc. Computer Science" required>
+          </div>
+        </div>
 
-    <label>Enrollment Number</label><br>
-    <input type="text" name="enrollment_no" required><br><br>
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-layer-group" style="color:#C9A84C;"></i> Year of Study <span class="required">*</span></label>
+          <select class="form-control" name="study_year" required>
+            <option value="">— Select Year —</option>
+            <option value="First">First Year</option>
+            <option value="Second">Second Year</option>
+            <option value="Third">Third Year</option>
+            <option value="Fourth">Fourth Year</option>
+          </select>
+        </div>
 
-    <label>Course Name</label><br>
-    <input type="text" name="course_name" required><br><br>
+        <div class="form-group full">
+          <label class="form-label"><i class="fa-solid fa-percent" style="color:#C9A84C;"></i> Last Year Percentage <span class="required">*</span></label>
+          <div style="position:relative;">
+            <div class="input-with-icon">
+              <i class="input-icon fa-solid fa-percent"></i>
+              <input class="form-control" type="number" name="last_percentage"
+                     placeholder="e.g. 72.5" min="0" max="100" step="0.01"
+                     style="padding-right:60px;" required>
+            </div>
+            <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);
+                 font-size:0.8rem;font-weight:600;color:#718096;">%</span>
+          </div>
+          <div style="background:#fdf6e3;border:1px solid rgba(201,168,76,0.3);
+               border-radius:8px;padding:10px 14px;margin-top:6px;
+               font-size:0.8rem;color:#8a6914;display:flex;align-items:center;gap:8px;">
+            <i class="fa-solid fa-circle-info" style="color:#C9A84C;"></i>
+            Minimum 60% required for eligibility. First-year students may use admission merit marks.
+          </div>
+        </div>
 
-    <label>Year of Study</label><br>
-    <select name="study_year" required>
-        <option value="">Select</option>
-        <option>First</option>
-        <option>Second</option>
-        <option>Third</option>
-        <option>Fourth</option>
-    </select><br><br>
+      </div>
 
-    <label>Percentage</label><br>
-    <input type="number" name="last_percentage" required><br><br>
-
-    <button type="submit" class="btn">Next</button>
-
-</form>
-
+      <div class="form-actions">
+        <a href="/apply/step1" class="btn-outline"><i class="fa-solid fa-arrow-left"></i> Previous</a>
+        <button type="submit" class="btn-primary">Continue <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </form>
+  </div>
+</div>
 {% endblock %}

@@ -1,32 +1,188 @@
 {% extends "base.html" %}
+{% set current_step = 5 %}
 
 {% block content %}
+<div class="card">
+  <div class="card-header">
+    <h2><i class="fa-solid fa-eye"></i> Step 5: Review Your Application</h2>
+    <p>Please carefully verify all details before final submission. You cannot edit after submitting.</p>
+  </div>
+  <div class="card-body">
 
-<h2>Step 5: Review Your Application</h2>
+    <!-- Personal Details -->
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;
+           margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;
+             color:#0D2137;display:flex;align-items:center;gap:9px;">
+          <span style="width:28px;height:28px;border-radius:7px;background:rgba(201,168,76,0.12);
+               border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;
+               justify-content:center;font-size:0.75rem;color:#C9A84C;">
+            <i class="fa-solid fa-user"></i>
+          </span>
+          Personal Details
+        </h3>
+        <a href="/apply/step1" style="font-size:0.78rem;color:#3498db;text-decoration:none;
+             display:flex;align-items:center;gap:5px;">
+          <i class="fa-solid fa-pen"></i> Edit
+        </a>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+        {% set personal = [
+          ('Full Name',    data.step1.full_name),
+          ('Aadhaar No.',  data.step1.aadhaar_number),
+          ('PAN Number',   data.step1.pan_number),
+          ('Date of Birth',data.step1.dob),
+          ('Gender',       data.step1.gender),
+          ('Mobile',       data.step1.mobile),
+          ('Email',        data.step1.email),
+          ('City',         data.step1.city),
+          ('Pincode',      data.step1.pincode)
+        ] %}
+        {% for label, val in personal %}
+        <div style="background:#f8fafc;border-radius:9px;padding:12px 14px;border:1px solid #e2e8f0;">
+          <div style="font-size:0.7rem;font-weight:600;color:#718096;text-transform:uppercase;
+               letter-spacing:0.07em;margin-bottom:4px;">{{ label }}</div>
+          <div style="font-size:0.875rem;font-weight:500;color:#1a1a2e;">{{ val or '—' }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
 
-<h3>Personal Details</h3>
-<p><b>Name:</b> {{ data.step1.full_name }}</p>
-<p><b>Aadhaar:</b> {{ data.step1.aadhaar_number }}</p>
-<p><b>PAN:</b> {{ data.step1.pan_number }}</p>
+    <!-- Academic Details -->
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;
+           margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;
+             color:#0D2137;display:flex;align-items:center;gap:9px;">
+          <span style="width:28px;height:28px;border-radius:7px;background:rgba(52,152,219,0.1);
+               border:1px solid rgba(52,152,219,0.2);display:flex;align-items:center;
+               justify-content:center;font-size:0.75rem;color:#3498db;">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </span>
+          Academic Details
+        </h3>
+        <a href="/apply/step2" style="font-size:0.78rem;color:#3498db;text-decoration:none;
+             display:flex;align-items:center;gap:5px;">
+          <i class="fa-solid fa-pen"></i> Edit
+        </a>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+        {% set academic = [
+          ('College',       data.step2.college_name),
+          ('Enrollment No.',data.step2.enrollment_no),
+          ('Course',        data.step2.course_name),
+          ('Year',          data.step2.study_year),
+          ('Percentage',    data.step2.last_percentage ~ '%' if data.step2.last_percentage else '—')
+        ] %}
+        {% for label, val in academic %}
+        <div style="background:#f8fafc;border-radius:9px;padding:12px 14px;border:1px solid #e2e8f0;">
+          <div style="font-size:0.7rem;font-weight:600;color:#718096;text-transform:uppercase;
+               letter-spacing:0.07em;margin-bottom:4px;">{{ label }}</div>
+          <div style="font-size:0.875rem;font-weight:500;color:#1a1a2e;">{{ val or '—' }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
 
-<h3>Academic Details</h3>
-<p><b>College:</b> {{ data.step2.college_name }}</p>
-<p><b>Course:</b> {{ data.step2.course_name }}</p>
+    <!-- Bank Details -->
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;
+           margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;
+             color:#0D2137;display:flex;align-items:center;gap:9px;">
+          <span style="width:28px;height:28px;border-radius:7px;background:rgba(39,174,96,0.1);
+               border:1px solid rgba(39,174,96,0.2);display:flex;align-items:center;
+               justify-content:center;font-size:0.75rem;color:#27ae60;">
+            <i class="fa-solid fa-building-columns"></i>
+          </span>
+          Bank Details
+        </h3>
+        <a href="/apply/step3" style="font-size:0.78rem;color:#3498db;text-decoration:none;
+             display:flex;align-items:center;gap:5px;">
+          <i class="fa-solid fa-pen"></i> Edit
+        </a>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+        {% set bank = [
+          ('Account Holder', data.step3.account_holder),
+          ('Account Number', '••••' ~ data.step3.bank_account[-4:] if data.step3.bank_account else '—'),
+          ('Bank Name',      data.step3.bank_name),
+          ('IFSC Code',      data.step3.ifsc_code),
+          ('Annual Income',  '₹' ~ data.step3.annual_income if data.step3.annual_income else '—')
+        ] %}
+        {% for label, val in bank %}
+        <div style="background:#f8fafc;border-radius:9px;padding:12px 14px;border:1px solid #e2e8f0;">
+          <div style="font-size:0.7rem;font-weight:600;color:#718096;text-transform:uppercase;
+               letter-spacing:0.07em;margin-bottom:4px;">{{ label }}</div>
+          <div style="font-size:0.875rem;font-weight:500;color:#1a1a2e;">{{ val or '—' }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
 
-<h3>Bank Details</h3>
-<p><b>Account Number:</b> {{ data.step3.bank_account }}</p>
-<p><b>IFSC:</b> {{ data.step3.ifsc_code }}</p>
+    <!-- Documents -->
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;
+           margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;
+             color:#0D2137;display:flex;align-items:center;gap:9px;">
+          <span style="width:28px;height:28px;border-radius:7px;background:rgba(201,168,76,0.12);
+               border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;
+               justify-content:center;font-size:0.75rem;color:#C9A84C;">
+            <i class="fa-solid fa-folder-open"></i>
+          </span>
+          Uploaded Documents
+        </h3>
+        <a href="/apply/step4" style="font-size:0.78rem;color:#3498db;text-decoration:none;
+             display:flex;align-items:center;gap:5px;">
+          <i class="fa-solid fa-pen"></i> Edit
+        </a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+        {% for key, file in data.step4.items() %}
+        <div style="background:#f0faf5;border:1px solid #a8dfc0;border-radius:9px;
+             padding:12px;text-align:center;">
+          <i class="fa-solid fa-file-circle-check" style="color:#27ae60;font-size:1.3rem;margin-bottom:6px;"></i>
+          <div style="font-size:0.72rem;font-weight:600;color:#276749;text-transform:uppercase;
+               letter-spacing:0.05em;">{{ key.replace('_doc','').replace('_',' ') }}</div>
+          <div style="font-size:0.72rem;color:#4a5568;margin-top:2px;word-break:break-all;">{{ file }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
 
-<h3>Uploaded Documents</h3>
-<ul>
-    {% for key, file in data.step4.items() %}
-        <li>{{ key }} → {{ file }}</li>
-    {% endfor %}
-</ul>
+    <!-- Declaration -->
+    <div style="background:#fdf6e3;border:1.5px solid rgba(201,168,76,0.35);
+         border-radius:12px;padding:20px 22px;margin-bottom:20px;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;
+           color:#0D2137;margin-bottom:12px;display:flex;align-items:center;gap:8px;">
+        <i class="fa-solid fa-scale-balanced" style="color:#C9A84C;"></i>
+        Declaration
+      </div>
+      <p style="font-size:0.85rem;color:#4a5568;line-height:1.65;margin-bottom:16px;">
+        I hereby declare that all the information provided in this application is true, complete and accurate
+        to the best of my knowledge. I understand that providing false information will result in immediate
+        disqualification and legal action as per applicable laws.
+      </p>
+      <form method="POST" action="/apply/submit">
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;">
+          <input type="checkbox" id="declare" name="declaration" required
+                 style="margin-top:3px;width:16px;height:16px;accent-color:#0D2137;flex-shrink:0;">
+          <span style="font-size:0.85rem;color:#4a5568;line-height:1.5;">
+            I confirm that all the details entered are correct and I accept full responsibility for
+            the accuracy of the information provided above.
+          </span>
+        </label>
+        <div class="form-actions" style="padding-top:20px;border-top:none;margin-top:20px;">
+          <a href="/apply/step4" class="btn-outline"><i class="fa-solid fa-arrow-left"></i> Previous</a>
+          <button type="submit" class="btn-gold">
+            <i class="fa-solid fa-paper-plane"></i> Submit Application
+          </button>
+        </div>
+      </form>
+    </div>
 
-<form method="POST" action="/apply/submit">
-    <input type="checkbox" required> I confirm all details are correct<br><br>
-    <button type="submit" class="btn">Submit Application</button>
-</form>
-
+  </div>
+</div>
 {% endblock %}
